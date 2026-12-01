@@ -20,6 +20,9 @@
         <testsuite name="2025">
             <directory>tests/Year2025</directory>
         </testsuite>
+        <testsuite name="2026">
+            <directory>tests/Year2026</directory>
+        </testsuite>
         <testsuite name="Support">
             <directory>tests/Support</directory>
         </testsuite>
