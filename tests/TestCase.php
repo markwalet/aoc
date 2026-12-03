@@ -23,7 +23,7 @@ abstract class TestCase extends BaseTestCase
 
     public function puzzleInput(string|null $variant = null): string
     {
-        return file_get_contents($this->puzzleInputPath($variant));
+        return trim(file_get_contents($this->puzzleInputPath($variant)));
     }
 
     private function puzzleInputPath(string|null $variant = null): string
