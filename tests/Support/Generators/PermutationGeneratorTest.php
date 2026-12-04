@@ -66,6 +66,26 @@ class PermutationGeneratorTest extends TestCase
     }
 
     #[Test]
+    public function it_can_repeat_items(): void
+    {
+        $generator = PermutationGenerator::for(['a', 'b', 'c'])->withRepetition()->length(2);
+
+        $result = $generator->generate()->all();
+
+        $this->assertEquals([
+            ['a', 'a'],
+            ['a', 'b'],
+            ['a', 'c'],
+            ['b', 'a'],
+            ['b', 'b'],
+            ['b', 'c'],
+            ['c', 'a'],
+            ['c', 'b'],
+            ['c', 'c'],
+        ], $result);
+    }
+
+    #[Test]
     public function it_can_handle_multiple_items_with_the_same_value(): void
     {
         $generator = PermutationGenerator::for([true, false, false, false]);

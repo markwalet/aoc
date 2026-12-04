@@ -10,6 +10,8 @@ class PermutationGenerator
 {
     private int|null $length;
 
+    private bool $repeat = false;
+
     /**
      * @param array<int, scalar> $items
      */
@@ -36,6 +38,18 @@ class PermutationGenerator
     public function length(int $length): self
     {
         $this->length = $length;
+
+        return $this;
+    }
+
+    /**
+     * Allow items to be picked more than once within a single permutation.
+     *
+     * @return self
+     */
+    public function withRepetition(): self
+    {
+        $this->repeat = true;
 
         return $this;
     }
@@ -68,7 +82,9 @@ class PermutationGenerator
             for ($i = 0; $i < count($options); $i++) {
                 $result[] = $options[$i];
 
-                yield from $this->_generate(array_values(array_diff_key($options, [$i => 0])), $result, $limit - 1);
+                $next = $this->repeat ? $options : array_values(array_diff_key($options, [$i => 0]));
+
+                yield from $this->_generate($next, $result, $limit - 1);
 
                 array_pop($result);
             }
