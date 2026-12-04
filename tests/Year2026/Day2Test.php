@@ -9,7 +9,7 @@ use Tests\TestCase;
 class Day2Test extends TestCase
 {
     #[Test]
-    public function it_can_solve_day_1(): void
+    public function it_can_solve_day_2(): void
     {
         $path = $this->puzzleInput();
         $this->assertEquals(3960, $this->length($path));
