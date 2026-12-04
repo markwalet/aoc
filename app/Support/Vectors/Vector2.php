@@ -15,10 +15,10 @@ class Vector2
         return new Vector2($this->x - $other->x, $this->y - $other->y);
     }
 
-    public function add(Vector2|Direction $other): Vector2
+    public function add(Vector2|Direction $other, int $amount = 1): Vector2
     {
         if ($other instanceof Direction) {
-            $other = $other->vector();
+            $other = $other->vector()->multiply($amount);
         }
 
         return new Vector2($this->x + $other->x, $this->y + $other->y);
